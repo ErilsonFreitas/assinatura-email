@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Gerador de Assinatura</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2rem;
+      background: #f9f9f9;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    label {
+      font-weight: bold;
+    }
+    button {
+      padding: 10px 20px;
+      background: #0078D4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #005fa3;
+    }
+    .output {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Gerador de Assinatura de Email</h2>
+    <form id="form">
+      <label>Nome</label>
+      <input type="text" id="nome" required>
+
+      <label>Cargo</label>
+      <input type="text" id="cargo">
+
+      <label>Email</label>
+      <input type="email" id="email" required>
+
+      <label>Telefone</label>
+      <input type="text" id="telefone">
+
+      <label>Empresa</label>
+      <input type="text" id="empresa">
+
+      <label>URL do Logo</label>
+      <input type="url" id="logo_url">
+
+      <button type="submit">Gerar Assinatura</button>
+    </form>
+
+    <div class="output">
+      <h3>Resultado:</h3>
+      <div id="assinatura" style="border:1px solid #ccc; padding:1rem;"></div>
+      <br>
+      <button onclick="copiarAssinatura()">Copiar Assinatura</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const cargo = document.getElementById("cargo").value;
+      const email = document.getElementById("email").value;
+      const telefone = document.getElementById("telefone").value;
+      const empresa = document.getElementById("empresa").value;
+      const logo = document.getElementById("logo_url").value;
+
+      const html = `
+        <table cellpadding="0" cellspacing="0" style="font-family: Arial, sans-serif; font-size: 14px; color: #333;">
+          <tr>
+            <td>
+              <strong>${nome}</strong><br>
+              ${cargo}<br>
+              <a href="mailto:${email}" style="color: #1a0dab;">${email}</a><br>
+              <a href="tel:${telefone}" style="color: #1a0dab;">${telefone}</a><br>
+              <span>${empresa}</span><br>
+              <img src="${logo}" alt="Logo" style="height: 50px; margin-top: 5px;">
+            </td>
+          </tr>
+        </table>
+      `;
+
+      document.getElementById("assinatura").innerHTML = html;
+    });
+
+    function copiarAssinatura() {
+      const range = document.createRange();
+      range.selectNode(document.getElementById("assinatura"));
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      document.execCommand("copy");
+      alert("Assinatura copiada para a área de transferência!");
+    }
+  </script>
+</body>
+</html>
